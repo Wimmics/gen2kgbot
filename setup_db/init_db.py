@@ -10,7 +10,7 @@ collections = [
                 "_id": ObjectId("686649779160ed2c4733657e"),
                 "username": "admin",
                 "disabled": False,
-                "hashed_password": "$2b$12$euD6hUXofyen987Nc1ULAuJ1b4xdAw0.0Qx2SgcnQiwrGpEXt/ghW",
+                "hashed_password": "$2b$12$OcBwyFplTl/ofivtFl7E3.5Ooz.lkJH0t42CM2MDhA.x0BgloyDIa",
                 "active_config_id": ObjectId("686668b8b3daabccac9fce03"),
                 "sparql_chats": [],
                 "free_cq_generation_left": 15,

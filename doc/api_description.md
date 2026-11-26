@@ -18,7 +18,7 @@ python -m setup_db.init_db
 The default values are:
 * `Q2FORGE_SECRET_KEY` = "d7655ea104320f61fc49ac859501609b9595b994472d473ad736dc0ec657d512"
 * `MONGODB_CONNECTION_STRING` = "mongodb://admin:admin@localhost:27017"
-* admin/admin for username/password
+* default Q²Forge user: admin/q2forge for username/password
 
 
 ## Start the API
