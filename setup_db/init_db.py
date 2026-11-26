@@ -10,7 +10,7 @@ collections = [
                 "_id": ObjectId("686649779160ed2c4733657e"),
                 "username": "admin",
                 "disabled": False,
-                "hashed_password": "$2b$12$yZMqaDhT.nlaAtYe4m0qFeQF1bM5fRMJ5A8viek5Z7Z6maXFH/r7i",
+                "hashed_password": "$2b$12$euD6hUXofyen987Nc1ULAuJ1b4xdAw0.0Qx2SgcnQiwrGpEXt/ghW",
                 "active_config_id": ObjectId("686668b8b3daabccac9fce03"),
                 "sparql_chats": [],
                 "free_cq_generation_left": 15,
@@ -28,8 +28,8 @@ collections = [
                 "kg_short_name": "d2kab",
                 "kg_description": "The Wheat Genomics Scientific Literature Knowledge Graph (WheatGenomicsSLKG) is a FAIR knowledge graph that exploits the Semantic Web technologies to describe PubMed scientific articles on wheat genetics"
                 + " and genomics. It represents Named Entities (NE) about genes, phenotypes, taxa and varieties, mentioned in the title and the abstract of the articles, and the relationships between wheat mentions of varieties and phenotypes.",
-                "kg_sparql_endpoint_url": "http://d2kab.i3s.unice.fr/sparql",
-                "ontologies_sparql_endpoint_url": "http://d2kab.i3s.unice.fr/sparql",
+                "kg_sparql_endpoint_url": "https://d2kab.i3s.unice.fr/sparql",
+                "ontologies_sparql_endpoint_url": "https://d2kab.i3s.unice.fr/sparql",
                 "properties_qnames_info": [],
                 "prefixes": {
                     "bibo": "http://purl.org/ontology/bibo/",
@@ -73,118 +73,18 @@ collections = [
                 "expand_similar_classes": False,
                 "class_context_format": "turtle",
                 "seq2seq_models": {
-                    "llama3_2-1b@local": {
-                        "server_type": "ollama",
-                        "id": "llama3.2:1b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
+                    "deepseek-v4.1@openrouter": {
+                        "server_type": "openrouter",
+                        "id": "deepseek/deepseek-v4.1-flash-1017",
+                        "base_url": "https://openrouter.ai/api/v1",
                     },
-                    "llama3_2:3b@local": {
-                        "server_type": "ollama",
-                        "id": "llama3.2:latest",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "gemma-3_1b@local": {
-                        "server_type": "ollama",
-                        "id": "gemma3:1b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "gemma-3_4b@local": {
-                        "server_type": "ollama",
-                        "id": "gemma3:4b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "gemma-3_12b@local": {
-                        "server_type": "ollama",
-                        "id": "gemma3:12b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "gemma-3_27b@local": {
-                        "server_type": "ollama",
-                        "id": "gemma3:27b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "deepseek-r1_1_5b@local": {
-                        "server_type": "ollama",
-                        "id": "deepseek-r1:1.5b",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "llama-3_1-70B@ovh": {
-                        "server_type": "ovh",
-                        "id": "Meta-Llama-3_1-70B-Instruct",
-                        "base_url": "https://llama-3-1-70b-instruct.endpoints.kepler.ai.cloud.ovh.net/api/openai_compat/v1",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "llama-3_3-70B@ovh": {
-                        "server_type": "ovh",
-                        "id": "Meta-Llama-3_3-70B-Instruct",
-                        "base_url": "https://llama-3-3-70b-instruct.endpoints.kepler.ai.cloud.ovh.net/api/openai_compat/v1",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "llama-3_1-8B@ovh": {
-                        "server_type": "ovh",
-                        "id": "Llama-3.1-8B-Instruct",
-                        "base_url": "https://llama-3-1-8b-instruct.endpoints.kepler.ai.cloud.ovh.net/api/openai_compat/v1/",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "deepseek-r1-70B@ovh": {
-                        "server_type": "ovh",
-                        "id": "DeepSeek-R1-Distill-Llama-70B",
-                        "base_url": "https://deepseek-r1-distill-llama-70b.endpoints.kepler.ai.cloud.ovh.net/api/openai_compat/v1",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "gpt-4o@openai": {
-                        "server_type": "openai",
-                        "id": "gpt-4o",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "o3-mini@openai": {"server_type": "openai", "id": "o3-mini"},
-                    "o1@openai": {"server_type": "openai", "id": "o1"},
-                    "deepseek-chat@deepseek": {
-                        "server_type": "deepseek",
-                        "id": "deepseek-chat",
-                        "base_url": "https://api.deepseek.com",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "deepseek-reasoner@deepseek": {
-                        "server_type": "deepseek",
-                        "id": "deepseek-reasoner",
-                        "base_url": "https://api.deepseek.com",
-                        "temperature": 0,
-                        "max_retries": 3,
-                        "top_p": 0.95,
-                    },
-                    "deepseek-reasoner@hf": {
-                        "server_type": "hugface",
-                        "id": "deepseek-ai/DeepSeek-R1",
-                        "base_url": "https://huggingface.co/api/inference-proxy/together",
-                        "top_p": 0.95,
-                    },
+                    # "gemma-3_4b@local": {
+                    #     "server_type": "ollama",
+                    #     "id": "gemma3:4b",
+                    #     "temperature": 0,
+                    #     "max_retries": 3,
+                    #     "top_p": 0.95,
+                    # },
                 },
                 "text_embedding_models": {
                     "nomic-embed-text_faiss@local": {
@@ -204,44 +104,44 @@ collections = [
                     },
                 },
                 "scenario_1": {
-                    "validate_question": "deepseek-reasoner@hf",
-                    "ask_question": "llama3_2-1b@local",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "ask_question": "deepseek-v4.1@openrouter",
                 },
                 "scenario_2": {
-                    "validate_question": "llama3_2-1b@local",
-                    "generate_query": "llama-3_1-70B@ovh",
-                    "interpret_results": "llama3_2-1b@local",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                 },
                 "scenario_3": {
-                    "validate_question": "llama3_2-1b@local",
-                    "generate_query": "llama-3_1-70B@ovh",
-                    "interpret_results": "llama3_2-1b@local",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                     "text_embedding_model": "nomic-embed-text_faiss@local",
                 },
                 "scenario_4": {
-                    "validate_question": "llama-3_1-70B@ovh",
-                    "generate_query": "llama3_2-1b@local",
-                    "interpret_results": "llama3_2-1b@local",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                     "text_embedding_model": "nomic-embed-text_faiss@local",
                 },
                 "scenario_5": {
-                    "validate_question": "llama3_2-1b@local",
-                    "generate_query": "llama3_2-1b@local",
-                    "interpret_results": "llama-3_1-70B@ovh",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                     "text_embedding_model": "nomic-embed-text_faiss@local",
                 },
                 "scenario_6": {
-                    "validate_question": "llama-3_1-70B@ovh",
-                    "generate_query": "deepseek-r1_1_5b@local",
-                    "interpret_results": "llama3_2-1b@local",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                     "text_embedding_model": "nomic-embed-text_faiss@local",
                 },
                 "scenario_7": {
-                    "validate_question": "llama3_2-1b@local",
-                    "generate_query": "llama-3_1-70B@ovh",
-                    "judge_query": "llama-3_1-70B@ovh",
-                    "judge_regenerate_query": "llama-3_1-70B@ovh",
-                    "interpret_results": "llama-3_1-70B@ovh",
+                    "validate_question": "deepseek-v4.1@openrouter",
+                    "generate_query": "deepseek-v4.1@openrouter",
+                    "judge_query": "deepseek-v4.1@openrouter",
+                    "judge_regenerate_query": "deepseek-v4.1@openrouter",
+                    "interpret_results": "deepseek-v4.1@openrouter",
                     "text_embedding_model": "nomic-embed-text_faiss@local",
                     "judging_grade_threshold_retry": 8,
                     "judging_grade_threshold_run": 5,
@@ -282,6 +182,10 @@ def copy_default_embeddings():
     shutil.copytree(source_folder, destination_folder, dirs_exist_ok=True)
 
 
-if __name__ == "__main__":
+def main():
     copy_default_embeddings()
     initialize_database()
+
+
+if __name__ == "__main__":
+    main()

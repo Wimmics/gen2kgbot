@@ -1,0 +1,70 @@
+[project]
+name = "gen2kgbot"
+version = "2.0.0"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-gpu-cu12",
+    "fastapi",
+    "langchain",
+    "langchain-chroma",
+    "langchain-community",
+    "langchain-core",
+    "langchain-google-genai",
+    "langchain-huggingface",
+    "langchain-openai",
+    "langchain-qdrant",
+    "langchain-text-splitters",
+    "langchain-deepseek-official",
+    "langchain_ollama",
+    "langgraph-api",
+    "langgraph-cli",
+    "langcodes",
+    "langgraph",
+    "langgraph-checkpoint",
+    "langgraph-sdk",
+    "langsmith",
+    "passlib[bcrypt]==1.7.4",
+    "pymongo",
+    "rdflib",
+    "sentence-transformers",
+    "sparqlwrapper",
+    "fastapi_mcp",
+    "langfuse",
+    "python-jose[cryptography]",
+    "levenshtein",
+    "rouge",
+    "spacy",
+    "scispacy",
+    "spacy-legacy",
+    "spacy-loggers",
+    "bcrypt==4.3.0",
+    "numpy==1.26.4",
+    "en-core-web-sm",
+    "en-core-web-lg",
+    "en-core-sci-lg",
+    "en-ner-bionlp13cg-md",
+    "en-ner-craft-md",
+]
+
+[tool.uv.sources]
+en-core-web-sm = {url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0.tar.gz"}
+en-core-web-lg = {url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0.tar.gz"}
+en-core-sci-lg = {url = "https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_lg-0.5.4.tar.gz"}
+en-ner-bionlp13cg-md = {url = "https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bionlp13cg_md-0.5.4.tar.gz"}
+en-ner-craft-md = {url = "https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_craft_md-0.5.4.tar.gz"}
+
+[project.scripts]
+q2forge = "app.api.q2forge_api:main"
+setup_db = "setup_db.init_db:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["uv_build>=0.9.0,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""          # Use project root instead of src/
+module-name = "app"   # Point to the actual module path

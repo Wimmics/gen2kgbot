@@ -233,36 +233,92 @@ class GenDescriptions:
         """
         results = []
 
-        query = self.config.get_prefixes_as_sparql() + get_classes_query.replace(
-            "{from_clauses}", self.config.get_ontology_named_graphs_as_from()
-        )
-        _sparql_results = run_sparql_query(
-            query, self.config.get_ontologies_sparql_endpoint_url(), timeout=3600
-        )
-        if _sparql_results is not None:
-            for result in _sparql_results:
-                if (
-                    "class" in result.keys()
-                    and "label" in result.keys()
-                    and "description" in result.keys()
-                ):
-                    label = result["label"]["value"]
-                    if label == "None":
-                        label = None
+        ontology_named_graphs = self.config.get_ontology_named_graphs()
 
-                    descr = result["description"]["value"]
-                    if descr == "None":
-                        descr = None
+        if len(ontology_named_graphs) == 0:
+            logger.info(
+                "No ontology named graph defined in the configuration. Using default graph."
+            )
 
-                    results.append(
-                        (
-                            self.constructUtil.fulliri_to_prefixed(result["class"]["value"]),
-                            label,
-                            descr,
+            query = self.config.get_prefixes_as_sparql()
+
+            query += get_classes_query.replace("{from_clauses}", "")
+            _sparql_results = run_sparql_query(
+                query, self.config.get_ontologies_sparql_endpoint_url(), timeout=3600
+            )
+            if _sparql_results is not None:
+                for result in _sparql_results:
+                    if (
+                        "class" in result.keys()
+                        and "label" in result.keys()
+                        and "description" in result.keys()
+                    ):
+                        label = result["label"]["value"]
+                        if label == "None":
+                            label = None
+
+                        descr = result["description"]["value"]
+                        if descr == "None":
+                            descr = None
+
+                        results.append(
+                            (
+                                self.constructUtil.fulliri_to_prefixed(
+                                    result["class"]["value"]
+                                ),
+                                label,
+                                descr,
+                            )
                         )
+                    else:
+                        logger.warning(f"Unexpected SPARQL result format: {result}")
+
+                logger.info(
+                    f"Retrieved {len(_sparql_results)} classes from the default graph."
+                )
+        else:
+            for ng in ontology_named_graphs:
+                logger.info(
+                    f"Creating class description for the ontology named graph: {ng}"
+                )
+
+                query = self.config.get_prefixes_as_sparql()
+
+                query += get_classes_query.replace("{from_clauses}", f"FROM <{ng}>\n")
+                _sparql_results = run_sparql_query(
+                    query, self.config.get_ontologies_sparql_endpoint_url(), timeout=3600
+                )
+                if _sparql_results is not None:
+                    for result in _sparql_results:
+                        if (
+                            "class" in result.keys()
+                            and "label" in result.keys()
+                            and "description" in result.keys()
+                        ):
+                            label = result["label"]["value"]
+                            if label == "None":
+                                label = None
+
+                            descr = result["description"]["value"]
+                            if descr == "None":
+                                descr = None
+
+                            results.append(
+                                (
+                                    self.constructUtil.fulliri_to_prefixed(
+                                        result["class"]["value"]
+                                    ),
+                                    label,
+                                    descr,
+                                )
+                            )
+                        else:
+                            logger.warning(f"Unexpected SPARQL result format: {result}")
+
+                    logger.info(
+                        f"Retrieved {len(_sparql_results)} classes from named graph {ng}."
                     )
-                else:
-                    logger.warning(f"Unexpected SPARQL result format: {result}")
+
         return results
 
     def make_properties_description(self) -> list[tuple]:
@@ -332,7 +388,9 @@ class GenDescriptions:
 
                     results.append(
                         (
-                            self.constructUtil.fulliri_to_prefixed(result["prop"]["value"]),
+                            self.constructUtil.fulliri_to_prefixed(
+                                result["prop"]["value"]
+                            ),
                             label,
                             descr,
                         )
@@ -362,7 +420,9 @@ class GenDescriptions:
         if _sparql_results is not None:
             for result in _sparql_results:
                 if "class" in result.keys():
-                    results.append(self.constructUtil.fulliri_to_prefixed(result["class"]["value"]))
+                    results.append(
+                        self.constructUtil.fulliri_to_prefixed(result["class"]["value"])
+                    )
                 else:
                     logger.warning(f"Unexpected SPARQL result format: {result}")
         return results
@@ -376,7 +436,9 @@ class GenDescriptions:
         # self.config.read_configuration(args)
 
         # Collect the description of the properties and save them
-        descr_txt_file = os.path.join(self.config.get_preprocessing_directory(), args.properties)
+        descr_txt_file = os.path.join(
+            self.config.get_preprocessing_directory(), args.properties
+        )
         descriptions = []
         if os.path.exists(descr_txt_file):
             logger.info(f"Reading property descriptions from {descr_txt_file}")
@@ -388,10 +450,14 @@ class GenDescriptions:
             descriptions = self.make_properties_description()
             save_to_txt(descr_txt_file, descriptions)
 
-        logger.info(f"Retrieved {len(descriptions)} (property,label,description) tuples.")
+        logger.info(
+            f"Retrieved {len(descriptions)} (property,label,description) tuples."
+        )
 
         # Collect the description of the classes and save them
-        descr_txt_file = os.path.join(self.config.get_preprocessing_directory(), args.classes)
+        descr_txt_file = os.path.join(
+            self.config.get_preprocessing_directory(), args.classes
+        )
         descriptions = []
         if os.path.exists(descr_txt_file):
             logger.info(f"Reading class descriptions from {descr_txt_file}")
@@ -422,7 +488,9 @@ class GenDescriptions:
             logger.info("Retrieving classes with instances from the SPARQL endpoint")
             classes_with_instances = self.get_classes_with_instances()
             save_to_txt(classes_with_instances_file, classes_with_instances)
-            logger.info(f"Saved classes with instances to {classes_with_instances_file}.")
+            logger.info(
+                f"Saved classes with instances to {classes_with_instances_file}."
+            )
         logger.info(f"Retrieved {len(classes_with_instances)} classes with instances.")
 
         # Filter classes_description to keep only the classes with instances
@@ -440,7 +508,9 @@ class GenDescriptions:
             self.config.get_preprocessing_directory(),
             args.classes_with_instances,
         )
-        save_to_txt(classes_with_instances_description_file, classes_description_filtered)
+        save_to_txt(
+            classes_with_instances_description_file, classes_description_filtered
+        )
 
 
 if __name__ == "__main__":
@@ -451,7 +521,7 @@ if __name__ == "__main__":
     constructUtil = ConstructUtil(config)
     gen_descriptions = GenDescriptions(config=config, constructUtil=constructUtil)
     gen_descriptions.generate_descriptions()
-    
+
     end_time = time.time()
     execution_time_ms = (end_time - start_time) * 1000
     logger.info(f"Execution time: {execution_time_ms:.1f} ms")

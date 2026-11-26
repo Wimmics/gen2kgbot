@@ -1256,5 +1256,9 @@ mcp = FastApiMCP(fastapi=app, name="Gen²KGBot", auth_config=AuthConfig(
 # Mount the MCP server directly to your FastAPI app
 mcp.mount_sse()
 
-if __name__ == "__main__":
+
+def main():
     uvicorn.run(app, host="localhost", port=8000)
+
+if __name__ == "__main__":
+    main()

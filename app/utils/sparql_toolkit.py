@@ -1,11 +1,9 @@
-from typing import List
-from rdflib import Graph
-from rdflib.exceptions import ParserError
-from rdflib.plugins.stores import sparqlstore
 import re
+
+from SPARQLWrapper import CSV, SPARQLWrapper
+
 from app.utils.config_manager import ConfigManager
 from app.utils.logger_manager import setup_logger
-
 
 logger = setup_logger(__package__, __file__)
 
@@ -28,34 +26,32 @@ def run_sparql_query(
 
     if endpoint_url is None:
         endpoint_url = config.get_kg_sparql_endpoint_url()
+
     try:
-        # logger.debug(f"Submiting SPARQL query:\n{query}")
-        logger.debug(f"Submiting to SPARQL endpoint: {endpoint_url}")
+        sparql = SPARQLWrapper(endpoint_url)
+        sparql.setQuery(query)
 
-        _store = sparqlstore.SPARQLStore()
-        _store.open(endpoint_url)
-        graph = Graph(store=_store)
-
-        res = graph.query(query_object=query, initNs={}, initBindings={})
-
-    except ParserError as e:
-        raise ValueError("SPARQL query is invalid\n" f"{e}")
-
+        logger.debug(f"Submitting to SPARQL endpoint: {endpoint_url}")
+        sparql.setReturnFormat(CSV)
+        csv_str = sparql.query().convert().decode("utf-8")
     except Exception as e:
-        raise ValueError(f"An error occurred while executing the SPARQL query: {e}")
+        logger.error(f"SPARQL query execution failed: {e}")
+        raise ValueError(
+            f"An error occurred while executing the SPARQL query against "
+            f"{endpoint_url}: {e}"
+        ) from e
 
-    csv_str = res.serialize(format="csv").decode("utf-8")
     return csv_str
 
 
-def find_sparql_queries(message: str) -> List[str]:
+def find_sparql_queries(message: str) -> list[str]:
     """
     Extract, from the LLM's response, SPARQL queries embedded in a sparql markdown block.
     """
     return re.findall("```sparql(.*)```", message, re.DOTALL)
 
 
-def find_json(message: str) -> List[str]:
+def find_json(message: str) -> list[str]:
     """
     Extract, from the LLM's response, JSON embedded in a json markdown block.
     """

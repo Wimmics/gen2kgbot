@@ -20,6 +20,7 @@ from app.utils.envkey_manager import (
     get_google_key,
     get_openai_key,
     get_ovh_key,
+    get_openrouter_key,
 )
 from app.utils.graph_state import InputState
 from app.utils.logger_manager import setup_logger
@@ -30,7 +31,6 @@ logger = setup_logger(__package__, __file__)
 
 
 class ConfigManager:
-
     def __init__(self):
         self.config = None
         self.current_llm = {}
@@ -123,10 +123,10 @@ class ConfigManager:
             "obo": "http://purl.obolibrary.org/obo/",
             "dc": "http://purl.org/dc/elements/1.1/",
             "dcterms": "http://purl.org/dc/terms/",
-            "orkgp": "http://orkg.org/orkg/predicate/"
+            "orkgp": "http://orkg.org/orkg/predicate/",
         }
 
-        return self.config["prefixes"] | predefined_prefixes
+        return predefined_prefixes | self.config["prefixes"]
 
     def get_prefixes_as_sparql(self) -> str:
         """
@@ -192,7 +192,7 @@ class ConfigManager:
 
         Create the directory structure if it does not exist.
         """
-        str_path = f"{self.config["data_directory"]}/{self.get_kg_short_name().lower()}"
+        str_path = f"{self.config['data_directory']}/{self.get_kg_short_name().lower()}"
         if os.path.isabs(str_path):
             path = Path(str_path)
         else:
@@ -338,10 +338,11 @@ class ConfigManager:
         else:
             model_kwargs = {}
 
+        # with new models and servers, the parameter top_p might not be supported. So we set it only if specified in the configuration file.
         if "top_p" in llm_config.keys():
             top_p = llm_config["top_p"]
         else:
-            top_p = 0.95
+            top_p = None
 
         if "max_tokens" in llm_config.keys():
             max_tokens = llm_config["max_tokens"]
@@ -349,7 +350,7 @@ class ConfigManager:
             max_tokens = None
 
         if server_type == "openai":
-            if model_id.startswith("o"):  # o1/o3 do not support parameter top_p
+            if top_p is None:
                 llm_config = ChatOpenAI(
                     temperature=temperature,
                     model=model_id,
@@ -413,7 +414,6 @@ class ConfigManager:
             )
 
         elif server_type == "hugface":
-
             hfe = HuggingFaceEndpoint(
                 repo_id=model_id,
                 task="text-generation",
@@ -446,6 +446,19 @@ class ConfigManager:
                 verbose=True,
                 openai_api_base=base_url,
                 openai_api_key=get_deepseek_key(),
+                top_p=top_p,
+                model_kwargs=model_kwargs,
+                max_tokens=max_tokens,
+            )
+
+        elif server_type == "openrouter":
+            llm_config = ChatOpenAI(
+                temperature=temperature,
+                model=model_id,
+                max_retries=max_retries,
+                verbose=True,
+                openai_api_base="https://openrouter.ai/api/v1",
+                openai_api_key=get_openrouter_key(),
                 top_p=top_p,
                 model_kwargs=model_kwargs,
                 max_tokens=max_tokens,
@@ -626,38 +639,38 @@ class ConfigManager:
         Set a custom configuration to use in a scenario
         """
 
-        self.config[f"scenario_{scenario_id}"][
-            "validate_question"
-        ] = validate_question_model
+        self.config[f"scenario_{scenario_id}"]["validate_question"] = (
+            validate_question_model
+        )
 
         if ask_question_model is not None:
             self.config[f"scenario_{scenario_id}"]["ask_question"] = ask_question_model
 
         if generate_query_model is not None:
-            self.config[f"scenario_{scenario_id}"][
-                "generate_query"
-            ] = generate_query_model
+            self.config[f"scenario_{scenario_id}"]["generate_query"] = (
+                generate_query_model
+            )
 
         if judge_query_model is not None:
             self.config[f"scenario_{scenario_id}"]["judge_query"] = judge_query_model
 
         if judge_regenerate_query_model is not None:
-            self.config[f"scenario_{scenario_id}"][
-                "judge_regenerate_query"
-            ] = judge_regenerate_query_model
+            self.config[f"scenario_{scenario_id}"]["judge_regenerate_query"] = (
+                judge_regenerate_query_model
+            )
 
         if interpret_results_model is not None:
-            self.config[f"scenario_{scenario_id}"][
-                "interpret_results"
-            ] = interpret_results_model
+            self.config[f"scenario_{scenario_id}"]["interpret_results"] = (
+                interpret_results_model
+            )
 
         if f"scenario_{scenario_id}" in self.current_llm.keys():
             del self.current_llm[f"scenario_{scenario_id}"]
 
         if text_embedding_model is not None:
-            self.config[f"scenario_{scenario_id}"][
-                "text_embedding_model"
-            ] = text_embedding_model
+            self.config[f"scenario_{scenario_id}"]["text_embedding_model"] = (
+                text_embedding_model
+            )
 
             if f"scenario_{scenario_id}" in self.classes_vector_db.keys():
                 del self.classes_vector_db[f"scenario_{scenario_id}"]
@@ -667,7 +680,7 @@ class ConfigManager:
 
         logger.info(f"Custom configuration set for scenario_{scenario_id}")
         logger.debug(
-            f"The custom configuration for scenario_{scenario_id} is : {self.config[f"scenario_{scenario_id}"]}"
+            f"The custom configuration for scenario_{scenario_id} is : {self.config[f'scenario_{scenario_id}']}"
         )
 
 
